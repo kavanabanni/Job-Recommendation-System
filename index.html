@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JobAI</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- 🔷 NAVBAR -->
+<div class="navbar">
+    <div class="logo">💼 JobAI</div>
+    <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Jobs</a>
+        <a href="#">Profile</a>
+    </div>
+</div>
+
+<!-- 🔷 MAIN CONTAINER -->
+<div class="container">
+
+    <!-- 🔷 SIDEBAR -->
+    <div class="sidebar">
+        <h3>🔍 Find Jobs</h3>
+
+        <form method="POST" action="/recommend" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Email Address" required>
+
+            <textarea name="skills" placeholder="Enter skills (Python, ML, SQL)" required></textarea>
+            <input type="file" name="resume">
+            <input type="number" name="experience" placeholder="Experience (years)">
+
+            <button type="submit">Find Jobs</button>
+        </form>
+    </div>
+
+    <!-- 🔷 MAIN CONTENT -->
+    <div class="main-content">
+
+        <h2>💡 Recommended Jobs</h2>
+
+        {% if jobs %}
+            {% for job in jobs %}
+                <div class="job-card">
+
+                    <!-- 🔹 TITLE -->
+                    <h3>{{ job.title }}</h3>
+
+                    <!-- 🔹 COMPANY -->
+                    {% if job.company %}
+                        <p><i class="fas fa-building"></i> {{ job.company }}</p>
+                    {% endif %}
+
+                    <!-- 🔹 LOCATION -->
+                    {% if job.location %}
+                        <p><i class="fas fa-map-marker-alt"></i> {{ job.location }}</p>
+                    {% endif %}
+
+                    <!-- 🔹 SALARY -->
+                    {% if job.salary %}
+                        <p><i class="fas fa-money-bill"></i> {{ job.salary }}</p>
+                    {% endif %}
+
+                    <!-- 🔹 SKILLS -->
+                    <p><i class="fas fa-tools"></i> {{ job.skills }}</p>
+
+                    <!-- 🔹 MATCH BAR -->
+                    <div class="progress">
+                        <div class="progress-bar" style="width: { job.score }%">
+                            {{ job.score }}%
+                        </div>
+                    </div>
+
+                    <!-- 🔹 APPLY BUTTON -->
+                    <button class="apply-btn">Apply Now</button>
+
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <p>🚀 Enter your skills to get personalized job recommendations!</p>
+            </div>
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

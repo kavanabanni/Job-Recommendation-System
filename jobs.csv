@@ -1,0 +1,6 @@
+job_id,job_title,skills_required,description,company,location,salary
+1,Data Scientist,"python machine learning pandas numpy data analysis","Analyze data and build ML models","Google","Bangalore","12 LPA"
+2,ML Engineer,"python machine learning tensorflow deep learning","Build ML pipelines","Amazon","Hyderabad","14 LPA"
+3,Data Analyst,"sql excel python data visualization","Analyze business data","Infosys","Pune","8 LPA"
+4,Backend Developer,"python flask api sql","Build backend systems","TCS","Chennai","7 LPA"
+5,Web Developer,"html css javascript react","Build websites","Wipro","Bangalore","6 LPA"

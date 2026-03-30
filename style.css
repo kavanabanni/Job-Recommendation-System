@@ -1,0 +1,95 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f3f2ef;
+}
+
+/* NAVBAR */
+.navbar {
+    background-color: #0a66c2;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.nav-links a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+}
+
+/* LAYOUT */
+.container {
+    display: flex;
+    margin: 20px;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 25%;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* FORM */
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #0a66c2;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* MAIN */
+.main-content {
+    width: 75%;
+    margin-left: 20px;
+}
+
+/* JOB CARD */
+.job-card {
+    background: white;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-left: 5px solid #0a66c2;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+
+    transition: transform 0.3s;
+}
+
+.job-card:hover {
+    transform: translateY(-5px);
+}
+
+/* PROGRESS BAR */
+.progress {
+    background: #ddd;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+.progress-bar {
+    background: #0a66c2;
+    color: white;
+    padding: 5px;
+    border-radius: 10px;
+}
+
+/* APPLY BUTTON */
+.apply-btn {
+    margin-top: 10px;
+}
